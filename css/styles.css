@@ -1,0 +1,211 @@
+:root {
+  --ink: #1a1a1a;
+  --gold: #ffcc29;
+  --gold-deep: #b8860b;
+  --line: #e2e2e2;
+  --danger: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  background: #f4f1e8;
+  color: var(--ink);
+}
+
+.app {
+  max-width: 560px;
+  margin: 3em auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px -20px rgba(0, 0, 0, 0.25);
+  padding: 2em 2.2em;
+}
+
+h1 {
+  font-size: 1.6em;
+  margin: 0 0 0.1em;
+}
+
+.subtitle {
+  color: #595959;
+  font-size: 0.85em;
+  margin: 0 0 1.4em;
+}
+
+.task-form, .password-form {
+  display: flex;
+  gap: 0.5em;
+  margin-bottom: 1.4em;
+  flex-wrap: wrap;
+}
+
+.task-form input[type="text"], .password-form input, .task-form textarea {
+  flex: 1 1 220px;
+  padding: 0.6em 0.8em;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.95em;
+}
+
+.task-form select {
+  padding: 0.6em 0.5em;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.task-form button, .password-form button {
+  background: var(--ink);
+  color: var(--gold);
+  border: none;
+  border-radius: 8px;
+  padding: 0.6em 1.1em;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.task-form button:hover, .password-form button:hover {
+  background: #000;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5em;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7em;
+  padding: 0.7em 0.9em;
+  border: 1px solid var(--line);
+  border-left: 4px solid #999;
+  border-radius: 8px;
+}
+
+.task--low {
+  border-left-color: #6fa8dc;
+}
+
+.task--medium {
+  border-left-color: var(--gold-deep);
+}
+
+.task--high {
+  border-left-color: var(--danger);
+}
+
+.task span {
+  flex: 1;
+}
+
+.task--completed span {
+  text-decoration: line-through;
+    color: #595959;
+}
+
+.delete-button {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.3em 0.6em;
+  font-size: 0.78em;
+  cursor: pointer;
+  color: var(--danger);
+}
+
+.delete-button:hover {
+  background: #fdecea;
+}
+
+[hidden] { display: none !important; }
+
+#message:not(:empty) { margin: 0 0 1em; }
+#message[data-state="error"] { color: var(--danger); }
+#message[data-state="success"] { color: #216039; }
+
+.password-form label, .note-label { flex: 1 1 100%; }
+.task-form textarea { flex: 1 1 100%; min-height: 75px; resize: vertical; font: inherit; }
+.task-form button:disabled, .password-form button:disabled { opacity: .5; cursor: wait; }
+
+.note-button { border: 1px solid var(--line); background: #fff8db; border-radius: 6px; padding: .3em .6em; cursor: pointer; }
+.private-note { flex: 1 1 100%; order: 1; margin: 0; padding: .5em; background: #f4f1e8; white-space: pre-wrap; overflow-wrap: anywhere; }
+button, select { min-height: 44px; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #315fa3; outline-offset: 3px; }
+.task-form label { flex-basis: 100%; }
+.task-filters { margin-bottom: 1rem; }
+.task-filters p, #install-help, #install-status, #connectivity, #pwa-status { font-size: .85rem; }
+.install-offer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-height: 44px; }
+.install-offer p { margin: 0; }
+#install-help { flex: 1 1 10rem; }
+#install-status:not(:empty) { flex-basis: 100%; }
+#install-status:empty { flex-basis: 0; }
+#pwa-status { min-height: 1lh; }
+.task span { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 600px) { .app { margin: 1rem .5rem; padding: 1rem; } }
+
+/* Personalización para Mileth Martínez */
+.user-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  background: #fbf9f4;
+  border: 1px solid var(--line);
+  padding: 0.4em 0.85em;
+  border-radius: 20px;
+  margin-bottom: 0.9em;
+}
+
+.user-badge__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.75em;
+  letter-spacing: -0.5px;
+}
+
+.user-badge__meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.user-badge__name {
+  font-weight: 600;
+  font-size: 0.82em;
+  color: var(--ink);
+}
+
+.user-badge__sub {
+  font-size: 0.7em;
+  color: #666;
+}
+
+.app-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.app-footer p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #666;
+}
+

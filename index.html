@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1A1A1A">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de tareas · Mileth Martínez</title>
+  <meta name="description" content="Organiza tareas por prioridad y guarda notas privadas cifradas en tu dispositivo, incluso sin conexión. Desarrollado por Mileth Martínez.">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="user-badge" aria-label="Información del desarrollador">
+        <span class="user-badge__avatar">MM</span>
+        <div class="user-badge__meta">
+          <span class="user-badge__name">Mileth Martínez</span>
+          <span class="user-badge__sub">Electiva PWA · UPTC</span>
+        </div>
+      </div>
+      <h1>Gestor de tareas</h1>
+      <p class="subtitle">Tus tareas y notas privadas, incluso sin conexión.</p>
+    </header>
+
+    <aside aria-label="Estado de la aplicación">
+      <p id="connectivity" role="status">Comprobando si responde el servidor…</p>
+      <div class="install-offer">
+        <p id="install-help">Instala desde el menú si está disponible.</p>
+        <button type="button" id="install" hidden>Instalar aplicación</button>
+        <button type="button" id="install-dismiss" hidden>Ahora no</button>
+        <p id="install-status" role="status" tabindex="-1"></p>
+      </div>
+      <p id="pwa-status" role="status"></p>
+      <button type="button" id="update" hidden>Actualizar aplicación</button>
+    </aside>
+
+    <form id="password-form" class="password-form" hidden>
+      <label for="password-input" id="password-label">Contraseña de las notas privadas</label>
+      <input type="password" id="password-input" autocomplete="current-password" required minlength="1">
+      <label for="password-confirm" id="confirm-label" hidden>Repite la contraseña</label>
+      <input type="password" id="password-confirm" autocomplete="new-password" hidden>
+      <button type="submit" id="password-submit">Desbloquear</button>
+    </form>
+    <p id="message" role="status" aria-live="polite">Abriendo almacenamiento…</p>
+
+    <section id="task-section" hidden>
+    <form id="task-form" class="task-form">
+      <label for="title-input">Título</label>
+      <input type="text" id="title-input" placeholder="Nueva tarea…" required>
+      <label for="priority-select">Prioridad</label>
+      <select id="priority-select">
+        <option value="low">Baja</option>
+        <option value="medium" selected>Media</option>
+        <option value="high">Alta</option>
+      </select>
+      <label for="note-input" class="note-label">Nota privada (opcional)</label>
+      <textarea id="note-input" placeholder="Solo se mostrará al abrir esta tarea…"></textarea>
+      <button type="submit">Agregar</button>
+    </form>
+
+    <div class="task-filters">
+      <label for="priority-filter">Filtrar por prioridad</label>
+      <select id="priority-filter">
+        <option value="">Todas</option>
+        <option value="low">Baja</option>
+        <option value="medium">Media</option>
+        <option value="high">Alta</option>
+      </select>
+      <button id="complete-priority" type="button" disabled>Completar esta prioridad</button>
+      <p>Ordenadas por fecha de creación, de más antigua a más reciente.</p>
+    </div>
+    <ul id="task-list" class="task-list"></ul>
+    </section>
+
+    <footer class="app-footer">
+      <p>PWA Gestor de Tareas · Desarrollado por <strong>Mileth Martínez</strong> · UPTC</p>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

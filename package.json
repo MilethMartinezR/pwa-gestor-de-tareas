@@ -1,0 +1,28 @@
+{
+  "name": "pwa-gestor-de-tareas",
+  "version": "1.0.0",
+  "description": "Gestor de tareas PWA con notas cifradas y soporte offline - Mileth Martínez · UPTC",
+  "author": "Mileth Martínez <mileth.martinez02@uptc.edu.co>",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "playwright test",
+    "audit:lighthouse": "node scripts/lighthouse.js",
+    "build": "npm run typecheck && vite build && npm run build:sw",
+    "build:sw": "workbox generateSW workbox-config.js",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": { "node": ">=22.12.0" },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "fake-indexeddb": "6.2.6",
+    "lighthouse": "13.5.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.4",
+    "workbox-cli": "7.4.1"
+  },
+  "dependencies": {
+    "workbox-window": "7.4.1"
+  }
+}
