@@ -2,28 +2,51 @@
 <html lang="es">
 <head>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1A1A1A">
+  <meta name="theme-color" content="#630ed4">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gestor de tareas · Mileth Martínez</title>
-  <meta name="description" content="Organiza tareas por prioridad y guarda notas privadas cifradas en tu dispositivo, incluso sin conexión. Desarrollado por Mileth Martínez.">
+  <title>Gestor de tareas · Mileth Martínez (TaskPulse)</title>
+  <meta name="description" content="Organiza tareas por prioridad y guarda notas privadas cifradas en tu dispositivo, incluso sin conexión. Diseñado con Stitch para Mileth Martínez.">
   <link rel="icon" href="/icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <!-- Fuentes e Iconos de la plantilla Stitch TaskPulse -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
   <main class="app">
+    <!-- Header Stitch / TaskPulse -->
     <header class="app-header">
-      <div class="user-badge" aria-label="Información del desarrollador">
-        <span class="user-badge__avatar">MM</span>
-        <div class="user-badge__meta">
-          <span class="user-badge__name">Mileth Martínez</span>
-          <span class="user-badge__sub">Electiva PWA · UPTC</span>
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+          </div>
+          <span class="brand-name">TaskPulse</span>
+        </div>
+        <div class="user-badge" aria-label="Información del desarrollador">
+          <span class="user-badge__avatar">MM</span>
+          <div class="user-badge__meta">
+            <span class="user-badge__name">Mileth Martínez</span>
+            <span class="user-badge__sub">Electiva PWA · UPTC</span>
+          </div>
         </div>
       </div>
-      <h1>Gestor de tareas</h1>
-      <p class="subtitle">Tus tareas y notas privadas, incluso sin conexión.</p>
+
+      <!-- Hero Banner Gradiente Táctil de Stitch -->
+      <div class="hero-card">
+        <div class="hero-card__glow"></div>
+        <div class="hero-card__badge">
+          <span class="hero-card__pulse"></span>
+          <span>Ritmo de Enfoque</span>
+        </div>
+        <h1 class="hero-card__title">¡Hola, Mileth! 👋</h1>
+        <p class="subtitle">Tus tareas y notas privadas, incluso sin conexión.</p>
+      </div>
     </header>
 
     <aside aria-label="Estado de la aplicación">
@@ -39,45 +62,52 @@
     </aside>
 
     <form id="password-form" class="password-form" hidden>
+      <div class="form-hint">
+        <span class="material-symbols-outlined">lock</span>
+        <span>Cifrado de notas en tu dispositivo</span>
+      </div>
       <label for="password-input" id="password-label">Contraseña de las notas privadas</label>
-      <input type="password" id="password-input" autocomplete="current-password" required minlength="1">
+      <input type="password" id="password-input" autocomplete="current-password" required minlength="1" placeholder="••••••••">
       <label for="password-confirm" id="confirm-label" hidden>Repite la contraseña</label>
-      <input type="password" id="password-confirm" autocomplete="new-password" hidden>
+      <input type="password" id="password-confirm" autocomplete="new-password" hidden placeholder="Repite tu contraseña">
       <button type="submit" id="password-submit">Desbloquear</button>
     </form>
     <p id="message" role="status" aria-live="polite">Abriendo almacenamiento…</p>
 
     <section id="task-section" hidden>
-    <form id="task-form" class="task-form">
-      <label for="title-input">Título</label>
-      <input type="text" id="title-input" placeholder="Nueva tarea…" required>
-      <label for="priority-select">Prioridad</label>
-      <select id="priority-select">
-        <option value="low">Baja</option>
-        <option value="medium" selected>Media</option>
-        <option value="high">Alta</option>
-      </select>
-      <label for="note-input" class="note-label">Nota privada (opcional)</label>
-      <textarea id="note-input" placeholder="Solo se mostrará al abrir esta tarea…"></textarea>
-      <button type="submit">Agregar</button>
-    </form>
+      <form id="task-form" class="task-form">
+        <label for="title-input">Título</label>
+        <input type="text" id="title-input" placeholder="Nueva tarea…" required>
+        <label for="priority-select">Prioridad</label>
+        <select id="priority-select">
+          <option value="low">Baja</option>
+          <option value="medium" selected>Media</option>
+          <option value="high">Alta</option>
+        </select>
+        <label for="note-input" class="note-label">Nota privada (opcional)</label>
+        <textarea id="note-input" placeholder="Solo se mostrará al abrir esta tarea…"></textarea>
+        <button type="submit">Agregar</button>
+      </form>
 
-    <div class="task-filters">
-      <label for="priority-filter">Filtrar por prioridad</label>
-      <select id="priority-filter">
-        <option value="">Todas</option>
-        <option value="low">Baja</option>
-        <option value="medium">Media</option>
-        <option value="high">Alta</option>
-      </select>
-      <button id="complete-priority" type="button" disabled>Completar esta prioridad</button>
-      <p>Ordenadas por fecha de creación, de más antigua a más reciente.</p>
-    </div>
-    <ul id="task-list" class="task-list"></ul>
+      <div class="task-filters">
+        <div class="filter-controls">
+          <label for="priority-filter">Filtrar por prioridad</label>
+          <select id="priority-filter">
+            <option value="">Todas</option>
+            <option value="low">Baja</option>
+            <option value="medium">Media</option>
+            <option value="high">Alta</option>
+          </select>
+        </div>
+        <button id="complete-priority" type="button" disabled>Completar esta prioridad</button>
+        <p>Ordenadas por fecha de creación, de más antigua a más reciente.</p>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
     </section>
 
     <footer class="app-footer">
-      <p>PWA Gestor de Tareas · Desarrollado por <strong>Mileth Martínez</strong> · UPTC</p>
+      <p>TaskPulse PWA · Diseñado con Stitch para <strong>Mileth Martínez</strong> · UPTC</p>
     </footer>
   </main>
 
